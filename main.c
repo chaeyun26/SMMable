@@ -22,10 +22,23 @@ static int food_nr;
 static int festival_nr;
 static int player_nr;
 
+#if 0
 static int player_credit[MAX_PLAYER];
 static int player_energy[MAX_PLAYER];
 static int player_position[MAX_PLAYER];
 static char player_name[MAX_PLAYER][MAX_CHARNAME];
+#endif
+
+typedef struct{
+    int credit;
+    int energy;
+    int position;
+    char name[MAX_CHARNAME];
+    int isGraduated;
+} smm_player_t;
+
+smm_player_t player[MAX_PLAYER];
+
 
 //function prototypes
 #if 0
@@ -48,10 +61,11 @@ void generatePlayers(int n, int initEnergy)
     for (i=0;i<n;i++)
     {
         printf("%i'th player name:");
-        scanf("%s", &player_name[i][0]);
-        player_credit[i] = 0;
-        player_energy[i] = initEnergy;
-        player_position[i] = 0;
+        scanf("%s", &player[i].name[0]);
+        player[i].credit = 0;
+        player[i].energy = initEnergy;
+        player[i].position = 0;
+        player[i].isGraduated = 0;
         //
     }
 }
@@ -96,6 +110,9 @@ int rolldie(int player)
 //action code when a player stays at a node
 void actionNode(int player)
 {
+    int type; //지금 플레이어가 있는 칸의 유형 (type 칸)
+
+    
     switch(type)
     {
         //case lecture:
@@ -190,7 +207,7 @@ int main(int argc, const char * argv[]) {
     
     
     //3. SM Marble game starts ---------------------------------------------------------------------------------
-    while () //is anybody graduated?
+    while (1) //is anybody graduated?
     {
         int die_result;
         
@@ -205,13 +222,13 @@ int main(int argc, const char * argv[]) {
             smmObj_getBoardName(pos),
             smmObj_getBoardType(pos),
             smmObj_getBoardCredit(pos),
-            smmObj_getBoardEnergy(pos),
+            smmObj_getBoardEnergy(pos)),
 
         //4-3. go forward
         goForward();
 
 		//4-4. take action at the destination node of the board
-        //actionNode();
+        actionNode();
         
         //4-5. next turn
         

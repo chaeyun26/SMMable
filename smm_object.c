@@ -56,57 +56,66 @@ static char smmGradeName[MAX_GRADE][MAX_CHARNAME] = {
 };
 
 
-
+#if 0
 static char board_name[MAX_NODE][MAX_CHARNAME];
-static int board_ntype[MAX_NODE];
+static int board_type[MAX_NODE];
 static int board_credit[MAX_NODE];
 static int board_energy[MAX_NODE];
+#endif
+
+typedef struct  {
+    char board_name[MAX_CHARNAME];
+    int board_type;
+    int board_credit;
+    int board_energy;
+} summObj_node_t;
+
+summObj_node_t summObj_boardNode[MAX_NODE]
+
 static int board_nr=0;
 
 
 //object generation
 void smmObj_genNode(char*name, int type, int credit, int energy)
 {
-    strcpy[&board_name[board_nr][0], name];
-    board_type[board_nr] = type;
-    board_credit[board_nr] = credit;
-    board_energy[board_nr] = energy;
+    strcpy[&summObj_boardNode[board_nr].name[0], name];
+    summObj_boardNode[board_nr].type = type;
+    summObj_boardNode[board_nr].credit = credit;
+    summObj_boardNode[board_nr].energy = energy;
 
     board_nr++;
 }
 
-
-
 //member retrieving
 char* smmObj_getBoardName(int idx)
 {
-    return &board_name[idx][0];
+    return &summObj_boardNode[idx].name[0];
 }
 
-char* smmObj_getBoardType(int idx)
+int* smmObj_getBoardType(int idx)
 {
-    return board_type[idx];
+    return summObj_boardNode[idx].type;
 }
 
-char* smmObj_getBoardCredit(int idx)
+int* smmObj_getBoardCredit(int idx)
 {
-    return board_credit[idx];
+    return summObj_boardNode[idx].credit;
 }
 
-char* smmObj_getBoardEnergy(int idx)
+int* smmObj_getBoardEnergy(int idx)
 {
-    return board_energy[idx];
+    return summObj_boardNode[idx].energy;
 }
 
 
 //element to string
 char* smmObj_getNodeName(int type)
 {
-    return smmNodeName[type];
+    return summObj_boardNode[type].type;
 }
 
 char* smmObj_getGradeName(int grade)
 {
-    return smmGradeName[grade];
+    return summObj_boardNode[grade].grade;
 }
 
